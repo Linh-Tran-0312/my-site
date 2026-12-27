@@ -1,3 +1,5 @@
+import { faGithub } from '@fortawesome/free-brands-svg-icons';
+import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import { forwardRef } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { CardProps, CustomCard } from '../share/custom-card/CustomCard';
@@ -8,14 +10,24 @@ export type Skill = { label: string; value: string };
 
 const Code = forwardRef<
   HTMLDivElement,
-  { projects: CardProps[]; skills: Skill[] }
->(({ projects, skills }, ref) => {
+  { projects: CardProps[]; skills: Skill[]; githubLink?: string }
+>(({ projects, skills, githubLink }, ref) => {
     return (
       <SectionWrapper
         ref={ref}
         title={
-          <span>
-            💻 What I Code
+          <span className='code-title'>
+            <span>💻 What I Code</span>
+            {githubLink && (
+              <a
+                className='code-github'
+                href={githubLink}
+                target='_blank'
+                rel='noreferrer'
+              >
+                <Icon icon={faGithub} /> More on GitHub
+              </a>
+            )}
           </span>
         }
       >

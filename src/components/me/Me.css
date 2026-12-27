@@ -1,24 +1,23 @@
-
-.img-ava-container {
-    width: 250px;
-    height: 250px;
-    border-radius: 50%;
- 
-    background-position: bottom;
-    background-size: cover;
-}
-.img-ava {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  opacity: 1;
- 
+.me-section {
+  /* The swinging pass must not widen the page on small screens */
+  overflow-x: clip;
 }
 
-.social-link {
-  color: var(--color-nav-text);
+.me-row {
+  /* Space above the pass card taken up by the strap and clasp */
+  --id-pass-drop: 110px;
 }
-.social-link:hover {
-  color: #0286F0;
+
+/* Side by side: centre the text on the card itself, not card + strap */
+@media (min-width: 992px) {
+  .me-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: var(--id-pass-drop);
+  }
+
+  .me-intro > :last-child {
+    margin-bottom: 0;
+  }
 }

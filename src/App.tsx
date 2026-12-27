@@ -35,6 +35,7 @@ const Content = ({
         ref={combinedRef('code')}
         projects={data.projects}
         skills={data.skills}
+        githubLink={data.about.profiles.find((p) => p.type === 'github')?.link}
       />
       <Write ref={combinedRef('write')} blogs={data.blogs} />
       <Read ref={combinedRef('read')} books={data.books} />

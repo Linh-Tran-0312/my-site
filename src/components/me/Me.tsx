@@ -1,9 +1,9 @@
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import { forwardRef, useMemo, useState } from 'react';
-import { Col, Container, Image, Row } from 'react-bootstrap';
+import { Col, Container, Row } from 'react-bootstrap';
 import Typewriter from 'typewriter-effect';
 import color from '../../tokens/color';
+import IdPass from './IdPass';
 import './Me.css';
 const profileIcons = {
   github: faGithub,
@@ -31,21 +31,32 @@ const Me = forwardRef<HTMLDivElement, { me: About }>(({ me }, ref) => {
     <Container
       ref={ref}
       id='0'
-      className='d-flex justify-content-center align-items-center container'
+      className='d-flex justify-content-center align-items-start container me-section'
       style={{ minHeight: 'calc(100vh - 160px)' }}
     >
-      <Row className='container p-5 mt-2'>
+      <Row className='container p-5 mt-2 me-row'>
         <Col
           xs={12}
           lg={5}
           sm={12}
           className='slideInDown my-3 d-flex align-items-center justify-content-center'
         >
-          <div className='img-ava-container'>
-            <Image src='profile.jpg' className='img-ava' />
-          </div>
+          <IdPass
+            name='Linh Tran'
+            role='Software Engineer'
+            tagline='Building with AI'
+            photo='profile.jpg'
+            links={me.profiles
+              // GitHub is linked from the "What I Code" section instead
+              .filter((p) => p.type !== 'github')
+              .map((p) => ({
+                title: p.title,
+                href: p.link,
+                icon: profileIcons[p.type],
+              }))}
+          />
         </Col>
-        <Col xs={12} lg={7} sm={12} className='my-3'>
+        <Col xs={12} lg={7} sm={12} className='my-3 me-intro'>
           <h2 className='d-flex'>
             <Typewriter
               onInit={(typewriter) => {
@@ -80,23 +91,6 @@ const Me = forwardRef<HTMLDivElement, { me: About }>(({ me }, ref) => {
           {me.introductionParagraphs.map((paragraph, i) => (
             <p key={i}>{paragraph}</p>
           ))}
-          <div className='d-flex justify-content-start align-items-start'>
-            {me.profiles.map((p) => (
-              <a
-                key={p.title}
-                title={p.title}
-                target='_blank'
-                href={p.link}
-                className='pointer social-link'
-              >
-                <Icon
-                  icon={profileIcons[p.type]}
-                  fontSize={26}
-                  className='pe-3'
-                />
-              </a>
-            ))}
-          </div>
         </Col>
       </Row>
     </Container>

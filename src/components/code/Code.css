@@ -14,3 +14,27 @@
 .projects .custom-card__image img {
   object-fit: contain;
 }
+
+.code-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: 100%;
+}
+.code-github {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #101014;
+  color: #ffffff;
+  font-family: Roobert, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.2;
+  transition: background-color 0.2s;
+}
+.code-github:hover,
+.code-github:focus-visible {
+  background: #0286f0;
+  color: #ffffff;
+}

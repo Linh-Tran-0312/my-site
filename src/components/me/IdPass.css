@@ -1,0 +1,151 @@
+.id-pass {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  /* Room for the clasp and a visible length of strap below the header */
+  margin-top: var(--id-pass-drop, 110px);
+}
+
+/* Origin sits at the strap's resting end; useLanyardDrop bends the path. */
+.id-pass__strap {
+  position: absolute;
+  z-index: 2;
+  top: -72px;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+}
+
+.id-pass__strap-text {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: #b3a5ee;
+}
+
+/* Clasp and card, pivoting where the clasp meets the strap */
+.id-pass__body {
+  position: relative;
+  transform-origin: 50% -72px;
+}
+
+.id-pass__clasp {
+  position: absolute;
+  z-index: 1;
+  top: -80px;
+  left: 50%;
+  width: 64px;
+  height: 100px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.id-pass__hook {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.id-pass__card {
+  position: relative;
+  padding: 32px 16px 16px;
+  border: 1px solid #ffffff;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #f6f5fa, #dcd9e8);
+  box-shadow:
+    0 0 0 1px rgba(40, 30, 80, 0.08),
+    0 20px 40px -12px rgba(40, 30, 80, 0.35);
+  color: #17171c;
+}
+
+.id-pass__slot {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 42px;
+  height: 10px;
+  transform: translateX(-50%);
+  border: 1px solid #b5b2c2;
+  border-radius: 5px;
+  background: #ffffff;
+  box-shadow: inset 0 1px 2px rgba(40, 30, 80, 0.25);
+}
+
+.id-pass__header,
+.id-pass__contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #62606d;
+}
+
+.id-pass__photo {
+  margin: 8px 0 14px;
+  aspect-ratio: 268 / 255;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.id-pass__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Crop in towards the face */
+  transform: scale(1.3);
+  transform-origin: 46% 40%;
+}
+
+.id-pass__name {
+  padding: 0 4px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.id-pass__role {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  font-size: 13px;
+  color: #62606d;
+}
+
+.id-pass__role::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #c6c3d2;
+}
+
+.id-pass__contact {
+  margin-top: 10px;
+}
+
+.id-pass__links {
+  display: flex;
+  gap: 8px;
+}
+
+.id-pass__link {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #101014;
+  color: #ffffff;
+  font-size: 16px;
+  transition: background-color 0.2s;
+}
+
+.id-pass__link:hover,
+.id-pass__link:focus-visible {
+  background: #0286f0;
+  color: #ffffff;
+}
