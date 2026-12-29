@@ -1,14 +1,24 @@
 .code-background {
-  background: url('/project/tech.jpg') ;
+  background: url('/project/tech.jpg') center / cover no-repeat;
 }
-/* Only stretch the first card to match the "My Skills" panel's height
-   when they're side-by-side row siblings (Bootstrap's lg breakpoint).
-   Below that they stack, so this card is alone in its own flex line and
-   `height: 100%` has nothing valid to resolve against, which collapsed
-   it on mobile. */
+/* On large screens show the photo twice, side by side. Each half is its own
+   layer so the photo fills it without stretching or leaving gaps. */
 @media (min-width: 992px) {
-  .first-project-card .custom-card {
-    height: 100%;
+  .code-background {
+    position: relative;
+    isolation: isolate;
+    background: none;
+  }
+  .code-background::before,
+  .code-background::after {
+    content: '';
+    position: absolute;
+    inset: 0 50% 0 0;
+    z-index: -1;
+    background: url('/project/tech.jpg') center / cover no-repeat;
+  }
+  .code-background::after {
+    inset: 0 0 0 50%;
   }
 }
 .projects .custom-card__image img {

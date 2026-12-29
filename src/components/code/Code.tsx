@@ -8,6 +8,9 @@ import './Code.css';
 
 export type Skill = { label: string; value: string };
 
+// One row of cards; the order set in admin decides which ones show.
+const MAX_PROJECTS = 3;
+
 const Code = forwardRef<
   HTMLDivElement,
   { projects: CardProps[]; skills: Skill[]; githubLink?: string }
@@ -17,7 +20,7 @@ const Code = forwardRef<
         ref={ref}
         title={
           <span className='code-title'>
-            <span>💻 What I Code</span>
+            <span>💻 What I Build</span>
             {githubLink && (
               <a
                 className='code-github'
@@ -31,42 +34,26 @@ const Code = forwardRef<
           </span>
         }
       >
-        <Row className='d-flex mt-4 projects'>
-          <Row className='mb-4 column-reverse'>
-            <Col lg={4} sm={12} className='first-project-card'>
-              <CustomCard {...projects[0]} tooltip='Open in Github' />
-            </Col>
-            <Col lg={8} sm={12}>
-              <div className='border w-100 h-100 code-background p-4'>
-                <Row className='h-100'>
-                  <Col lg={5}></Col>
-                  <Col
-                    lg={7}
-                    sm={12}
-                    className='d-flex justify-content-center h-100 align-items-start'
-                  >
-                    <div className='bg-white-blur p-4 h-100'>
-                      <h5> My Skills</h5>
-                      {skills.map((skill, i) => (
-                        <p key={i}>
-                          <strong>{skill.label}</strong>: {skill.value}
-                        </p>
-                      ))}
-                    </div>
-                  </Col>
-                </Row>
+        <div className='code-background border p-4 mt-4 mb-4'>
+          <Row>
+            <Col lg={{ span: 7, offset: 5 }}>
+              <div className='bg-white-blur p-4'>
+                <h5>My Skills</h5>
+                {skills.map((skill, i) => (
+                  <p key={i}>
+                    <strong>{skill.label}</strong>: {skill.value}
+                  </p>
+                ))}
               </div>
             </Col>
           </Row>
-          <Row>
-            {projects.map((project, index) =>
-              index !== 0 ? (
-                <Col key={project.id} lg={4} sm={12} className='mb-4'>
-                  <CustomCard {...project} tooltip='Open in Github' />
-                </Col>
-              ) : null
-            )}
-          </Row>
+        </div>
+        <Row className='projects'>
+          {projects.slice(0, MAX_PROJECTS).map((project) => (
+            <Col key={project.id} lg={4} sm={12} className='mb-4'>
+              <CustomCard {...project} tooltip='Open in Github' />
+            </Col>
+          ))}
         </Row>
       </SectionWrapper>
     );
