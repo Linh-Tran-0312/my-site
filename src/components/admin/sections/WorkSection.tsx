@@ -72,9 +72,9 @@ function WorkSection({ experience, onChange }: Props) {
             <Form.Text muted className='d-block mb-2'>
               Reading order fills columns top-to-bottom: odd columns (1st,
               3rd...) take 2 hexagons, even columns take 1, alternating. Leave
-              "Popup content" empty for a hexagon that isn't clickable (e.g.
+              "Panel content" empty for a hexagon that isn't clickable (e.g.
               a plain logo). Set "Link URL" to make the hexagon open a site
-              instead of a popup.
+              instead of showing details in the panel.
             </Form.Text>
             <ListEditor
               items={job.hexagons}
@@ -146,7 +146,7 @@ function WorkSection({ experience, onChange }: Props) {
                     />
                   </Form.Group>
                   <Form.Group className='mb-2'>
-                    <Form.Label>Popup title</Form.Label>
+                    <Form.Label>Panel title</Form.Label>
                     <Form.Control
                       type='text'
                       value={cell.popupTitle ?? ''}
@@ -156,7 +156,7 @@ function WorkSection({ experience, onChange }: Props) {
                     />
                   </Form.Group>
                   <Form.Group>
-                    <Form.Label>Popup content (HTML allowed)</Form.Label>
+                    <Form.Label>Panel content (HTML allowed)</Form.Label>
                     <Form.Control
                       as='textarea'
                       rows={4}

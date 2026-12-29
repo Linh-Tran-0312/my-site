@@ -9,11 +9,11 @@ export const DEFAULT_MOATABLE_HEXAGONS: HexCell[] = [
     id: 'moatable-my-role',
     label: 'My Role',
     bgColor: '#F7F8FD',
-    textColor: '#356D9B',
+    textColor: '#193c57',
     tooltip: 'View my role',
-    popupTitle: 'Moatable | My Role',
+    popupTitle: 'Moatable | Full-stack Development',
     popupContentHtml:
-      '<p>Responsible for frontend development across multiple projects in the Lofty ecosystem, including Lofty and the Billing System</p><p>Worked with a range of frontend tools and libraries such as React, Vue, Material UI, Vite, Webpack, and more.</p><p>In addition to feature development, contributed to various enhancements and performance optimizations:<ul><li>Improved React application performance by applying best practices.</li><li>Boosted project quality and team collaboration by establishing coding standards and maintaining technical documentation.</li></ul></p>',
+      '<p>I work across the stack on two products, Lofty (Billing/Payment) and Trucker Path (Fleet), from database schemas and Spring Boot microservices to React and Vue interfaces.</p><ul><li><strong>Backend:</strong> Build RESTful APIs with Java and Spring Boot for billing, payment and fleet features.</li><li><strong>Frontend:</strong> Build features in React and Vue, and improve React performance.</li><li><strong>Data and messaging:</strong> Design schemas, optimize SQL queries and indexes, connect services with Kafka, and cache with Redis to speed up API responses.</li><li><strong>Delivery:</strong> Containerize services with Docker and support CI/CD pipelines.</li><li><strong>Leadership:</strong> Lead a team of 3-4 engineers, owning task planning, code reviews and release quality.</li><li><strong>Documentation:</strong> Write coding conventions, API and feature specifications to speed up onboarding.</li></ul>',
   },
   {
     id: 'moatable-moatable',
@@ -23,7 +23,7 @@ export const DEFAULT_MOATABLE_HEXAGONS: HexCell[] = [
     tooltip: 'View Moatable information',
     popupTitle: 'Moatable | Information',
     popupContentHtml:
-      "<p>Original name of Moatable is Renren Inc. It changed its name to Moatable on June 22, 2023.</p><p>Over the course of the last decade, Renren sold off its SNS business, divested its used car business, and shifted its business focus to a vertical SaaS model serving B2B customers. The Company's rebranding reflects its business model change from B2C internet to vertical B2B SaaS.</p>",
+      '<p>Moatable, Inc. (MTBL) builds SaaS products for businesses. I work on both of its main platforms:</p><ul><li><strong>Lofty:</strong> an all-in-one real estate platform. I work on Billing and Payment.</li><li><strong>Trucker Path:</strong> a platform for the trucking and logistics industry. I work on Fleet.</li></ul><p>The company was formerly Renren Inc. and changed its name to Moatable on June 22, 2023, reflecting its move from B2C internet to vertical B2B SaaS.</p>',
   },
   {
     id: 'moatable-logo',
@@ -42,27 +42,27 @@ export const DEFAULT_MOATABLE_HEXAGONS: HexCell[] = [
     tooltip: 'View Project Details',
     popupTitle: 'Moatable | Billing System',
     popupContentHtml:
-      '<p>The Billing System is an internal tool that helps the sales team manage Lofty’s subscriptions.</p><p>Tech stack: <ul><li>Cloud-based infrastructure: Amazon Web Services (AWS) </li><li>Database: MySQL</li><li>Back end frameworks: Java Spring Boot.</li><li>Front end libraries: Vue, Webpack, Chime UI.</li><li>Design tool: Figma.</li><li>Tools: Gitlab, Jira.</li><li>Methodologies: Agile Scrum.</li></ul></p>',
+      '<p>The Billing System is an internal tool that helps the sales team manage Lofty’s subscriptions and payments.</p><ul><li>Built Spring Boot services for billing APIs and payment status tracking.</li><li>Integrated third-party payment gateways.</li><li>Added idempotency and audit logging to keep billing and payment records accurate.</li><li>Worked with the Payment SDK, a JavaScript library that lets products such as Lofty collect card details through a secure iframe.</li></ul><p><strong>Tech stack:</strong> Java, Spring Boot, MySQL, Vue, Webpack.</p>',
   },
   {
-    id: 'moatable-payment-sdk',
-    label: 'Payment SDK',
+    id: 'moatable-navpro',
+    label: 'Nav Pro',
     bgColor: '#F7F8FD',
     textColor: '#356D9B',
     tooltip: 'View Project Details',
-    popupTitle: 'Moatable | Payment SDK',
+    popupTitle: 'Moatable | NavPro',
     popupContentHtml:
-      'The Payment SDK is a JavaScript library that enables consumer applications (such as Lofty) to integrate with the Billing service. It provides a set of APIs to manage the card binding process via a secure iframe.<p>Technical details: <ul><li>After initialization, the SDK renders an iframe containing a form that allows users to bind their card information to the Billing System.</li><li>Internally, the SDK uses various APIs from supported payment gateways, such as NP and Stripe.</li></ul></p>',
+      '<p>NavPro is a product in the Trucker Path ecosystem with AI-powered features for fleet management.</p><ul><li>Built an AI agent that lets users manage fleet operations in natural language.</li><li>Connected an LLM to backend APIs through tool calling, so the agent can query fleet data and automate routine tasks.</li><li>Developed and maintained the Spring Boot microservices and RESTful APIs behind fleet features.</li></ul>',
   },
   {
-    id: 'moatable-lofty-crm',
-    label: 'Lofty CRM',
+    id: 'moatable-tech-stack',
+    label: 'Tech Stack',
     bgColor: '#3b5cde',
     textColor: '#FFFFFF',
-    tooltip: 'View Project Details',
-    popupTitle: 'Moatable | Lofty CRM',
+    tooltip: 'View my tech stack',
+    popupTitle: 'Moatable | Tech Stack',
     popupContentHtml:
-      '<p>Lofty CRM is an all-in-one real estate platform that helps agents manage leads, automate marketing, and grow their business with AI-powered tools. Formerly known as Chime, it combines CRM, IDX websites, communication, and analytics into a single system.</p><p>Tech stack: <ul><li>Cloud-based infrastructure: Amazon Web Services (AWS) </li><li>Database: MySQL</li><li>Back end frameworks: Java Spring Boot.</li><li>Front end libraries: React, Vite, Material Design.</li><li>Design tool: Figma.</li><li>Tools: Github, Jira.</li><li>Methodologies: Agile Scrum.</li></ul></p>',
+      '<ul><li><strong>Backend:</strong> Java, Spring Boot, Microservices, REST APIs</li><li><strong>Frontend:</strong> React, Vue, Vuex, React Query, Vite, Webpack</li><li><strong>Data and messaging:</strong> MySQL, PostgreSQL, Redis, Kafka</li><li><strong>AI:</strong> LLM integration, tool calling</li><li><strong>Infrastructure:</strong> AWS, Docker, Kubernetes, CI/CD with Jenkins</li><li><strong>Tools:</strong> Git, GitLab, Jira, Figma</li><li><strong>Methodology:</strong> Agile Scrum</li></ul>',
   },
 ];
 

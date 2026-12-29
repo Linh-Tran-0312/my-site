@@ -10,3 +10,98 @@
 .sh-img:hover {
     background-color: transparent;
 }
+
+/* On small screens the panel sits right below the hexagons, so new content
+   never pushes the tapped hexagon away. On large screens it sits beside. */
+.work-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'header'
+    'hexagons'
+    'panel';
+  margin-top: 1.5rem;
+  margin-bottom: 3rem;
+}
+.work-header {
+  grid-area: header;
+}
+.work-hexagons {
+  grid-area: hexagons;
+  padding-bottom: 2rem;
+}
+.work-panel {
+  grid-area: panel;
+  overflow: hidden;
+  transition: height 0.35s ease;
+}
+/* Contain child margins so the measured height is the full height. */
+.work-panel-content {
+  display: flow-root;
+}
+.work-panel-content p:empty {
+  display: none;
+}
+.work-panel-view {
+  display: none;
+}
+.work-panel-view-active {
+  display: block;
+  animation: work-panel-enter 0.35s ease-out;
+}
+.work-panel-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #356D9B;
+}
+
+@keyframes work-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (min-width: 992px) {
+  .work-item {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'header hexagons'
+      'panel hexagons';
+    column-gap: 1.5rem;
+  }
+  .work-item-reverse {
+    grid-template-areas:
+      'hexagons header'
+      'hexagons panel';
+  }
+  .work-hexagons {
+    align-self: center;
+    padding: 0 1.5rem;
+  }
+  /* Stack all views in one cell so the panel is always as tall as the
+     tallest one, and switching never moves the content below. */
+  .work-panel-content {
+    display: grid;
+  }
+  .work-panel-view {
+    display: block;
+    grid-area: 1 / 1;
+    min-width: 0;
+    visibility: hidden;
+  }
+  .work-panel-view-active {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-panel {
+    transition: none;
+  }
+  .work-panel-view-active {
+    animation: none;
+  }
+}

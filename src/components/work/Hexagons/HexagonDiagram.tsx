@@ -1,6 +1,4 @@
-import parse from 'html-react-parser';
 import { useEffect, useRef, useState } from 'react';
-import { Modal } from 'react-bootstrap';
 import { HexCell } from './hexTypes';
 import './Hexagon.css';
 
@@ -39,17 +37,15 @@ function toRows(cells: HexCell[]): { top: Slot[]; bottom: Slot[] } {
 
 type Props = {
   cells: HexCell[];
+  selectedId?: string;
+  // id of the element that displays the selected hexagon's content
+  panelId: string;
+  onSelect: (cell: HexCell) => void;
 };
 
-function HexagonDiagram({ cells }: Props) {
+function HexagonDiagram({ cells, selectedId, panelId, onSelect }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [wrp, setWrp] = useState(MAX_DESIGN_WIDTH);
-  const [show, setShow] = useState(false);
-  const [item, setItem] = useState<{ title: string; content: string }>({
-    title: '',
-    content: '',
-  });
-  const handleClose = () => setShow(false);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -62,16 +58,6 @@ function HexagonDiagram({ cells }: Props) {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-
-  const handleCellClick = (cell: HexCell) => {
-    if (cell.link) {
-      return;
-    }
-    if (cell.popupContentHtml) {
-      setItem({ title: cell.popupTitle ?? '', content: cell.popupContentHtml });
-      setShow(true);
-    }
-  };
 
   const renderSlot = (slot: Slot, key: string) => {
     if (!slot) {
@@ -102,16 +88,28 @@ function HexagonDiagram({ cells }: Props) {
       );
     }
 
+    if (!slot.popupContentHtml) {
+      return (
+        <div key={key} className='hex' style={style} title={slot.tooltip}>
+          {inner}
+        </div>
+      );
+    }
+
+    const isSelected = slot.id === selectedId;
     return (
-      <div
+      <button
         key={key}
-        className='hex pointer'
+        type='button'
+        className={`hex pointer${isSelected ? ' hex-selected' : ''}`}
         style={style}
         title={slot.tooltip}
-        onClick={() => handleCellClick(slot)}
+        aria-pressed={isSelected}
+        aria-controls={panelId}
+        onClick={() => onSelect(slot)}
       >
         {inner}
-      </div>
+      </button>
     );
   };
 
@@ -119,16 +117,8 @@ function HexagonDiagram({ cells }: Props) {
 
   return (
     <div className='w-100'>
-      <Modal show={show} centered onHide={handleClose} className='text-default'>
-        <Modal.Header className='bg-default'>
-          <strong>{item.title}</strong>
-        </Modal.Header>
-        <Modal.Body className='bg-default rounded'>
-          {parse(item.content)}
-        </Modal.Body>
-      </Modal>
       <div
-        className='w-100 hex-container'
+        className={`w-100 hex-container${selectedId ? ' has-selection' : ''}`}
         ref={containerRef}
         style={{ '--wrp': `${wrp}px` } as React.CSSProperties}
       >

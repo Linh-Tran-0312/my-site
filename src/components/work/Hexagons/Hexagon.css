@@ -41,6 +41,9 @@
   position: relative;
   font-size: 1.2rem;
   font-weight: bold;
+  border: 0;
+  padding: 0;
+  transition: opacity 0.3s ease, scale 0.3s ease;
 }
 .hex::before {
   content: '';
@@ -60,6 +63,45 @@
   z-index: 1;
   transition: all 0.3s ease-out; 
 }
+
+.hex.hex-selected::before {
+  opacity: 0;
+}
+/* Keyboard focus ring. clip-path cuts off outlines, so it is drawn inside
+   the hexagon: an outer hexagon with a smaller one cut out of it. */
+.hex::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0286F0;
+  clip-path: polygon(
+    evenodd,
+    25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
+    26.5% 6%, 73.5% 6%, 94% 50%, 73.5% 94%, 26.5% 94%, 6% 50%, 26.5% 6%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 501;
+}
+.hex:focus-visible::after {
+  opacity: 1;
+}
+.hex.hex-selected {
+  scale: 1.05;
+  z-index: 9;
+}
+.has-selection .hex:not(.hex-selected, :hover, :focus-visible) {
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hex,
+  .hex::before,
+  .hex::after {
+    transition: none;
+  }
+}
+
 .hex.hex-empty {
   visibility: hidden;
 }
