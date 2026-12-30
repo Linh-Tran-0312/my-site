@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { CSSProperties, forwardRef } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import SectionWrapper from '../share/SectionWrapper';
 import './Read.css';
@@ -10,6 +10,18 @@ export type Book = {
   width: string;
   height: string;
   margin: number;
+};
+
+// How much of a book's spare width sits on its left, so the pile looks hand-stacked.
+const OFFSETS = [0.5, 0, 0.9, 0.3, 1, 0.2, 0.7];
+
+const getSpineStyle = (book: Book, index: number) => {
+  const width = Math.min(parseFloat(book.width) || 96, 100);
+  return {
+    '--spine-color': book.color,
+    width: `${width}%`,
+    marginLeft: `${(100 - width) * OFFSETS[index % OFFSETS.length]}%`,
+  } as CSSProperties;
 };
 
 const Read = forwardRef<HTMLDivElement, { books: Book[] }>(({ books }, ref) => {
@@ -37,18 +49,15 @@ const Read = forwardRef<HTMLDivElement, { books: Book[] }>(({ books }, ref) => {
           lg={6}
           md={12}
           xs={12}
-          className='d-flex flex-column align-items-center book-stack-container mb-4'
+          className='d-flex flex-column justify-content-end mb-4'
         >
-          <div className='w-100 h-100 d-flex  align-items-end'>
+          <div className='book-stack'>
             {books.map((b, i) => (
               <a
                 href={b.link}
                 target='_blank'
-                className={`pointer book rounded d-flex  px-1 ${i !== 0 ? 'mt-2' : ''}`}
-                style={{
-                  height: 450 - b.margin,
-                  backgroundColor: b.color,
-                }}
+                className='book'
+                style={getSpineStyle(b, i)}
                 title={`View review of ${b.title}`}
                 referrerPolicy='no-referrer'
                 key={b.title}
